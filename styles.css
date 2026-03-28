@@ -1,0 +1,597 @@
+/* ========== RESET GLOBAL ========== */
+/* Remove margens e preenchimentos padrão de todos os elementos */
+/* box-sizing permite que padding e border sejam inclusos no tamanho total */
+* {
+    margin: 0; /* Remove espaço externo padrão */
+    padding: 0; /* Remove espaço interno padrão */
+    box-sizing: border-box; /* Inclui padding e border no cálculo do tamanho do elemento */
+}
+
+/* ========== VARIÁVEIS DE TEMA PARA LIGHT MODE ========== */
+/* Define as cores padrão para o tema claro */
+:root {
+    /* Cor de fundo principal */
+    --bg-gradient-1: #667eea;
+    --bg-gradient-2: #764ba2;
+    
+    /* Cor de fundo do container */
+    --container-bg: rgba(255, 255, 255, 0.95);
+    
+    /* Cores do texto */
+    --text-color: #333;
+    --text-secondary: #555;
+    
+    /* Cores dos inputs */
+    --input-bg: #f9f9f9;
+    --input-border: #ddd;
+    
+    /* Cores de acento */
+    --accent-1: #667eea;
+    --accent-2: #764ba2;
+    
+    /* Sombra */
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* ========== VARIÁVEIS DE TEMA PARA DARK MODE ========== */
+/* Define as cores para o tema escuro */
+html[data-theme="dark"] {
+    /* Cor de fundo em gradiente para dark mode */
+    --bg-gradient-1: #1a1a2e;
+    --bg-gradient-2: #16213e;
+    
+    /* Cor de fundo do container em dark mode */
+    --container-bg: rgba(30, 30, 30, 0.95);
+    
+    /* Cores do texto em dark mode */
+    --text-color: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    
+    /* Cores dos inputs em dark mode */
+    --input-bg: #2a2a2a;
+    --input-border: #444;
+    
+    /* Cores de acento em dark mode (mais brilhantes) */
+    --accent-1: #7c7cff;
+    --accent-2: #9d7bff;
+    
+    /* Sombra em dark mode */
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    --shadow-hover: 0 10px 25px rgba(124, 124, 255, 0.3);
+}
+
+/* ========== ESTILO DO CORPO ========== */
+body {
+    /* Define a fonte principal do site (Segoe UI, com fallbacks) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Cria um gradiente de fundo usando as variáveis de tema */
+    background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+    
+    /* Define altura mínima igual a 100% da altura da viewport */
+    min-height: 100vh;
+    
+    /* Usa Flexbox para centralizar o conteúdo */
+    display: flex; /* Ativa o layout Flexbox */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    
+    /* Adiciona espaçamento interno */
+    padding: 20px;
+    
+    /* Transição suave ao mudar de tema */
+    transition: background 0.3s ease;
+}
+
+/* ========== ESTILO DO CONTAINER PRINCIPAL ========== */
+main {
+    /* Fundo usando variável de tema */
+    background: var(--container-bg);
+    
+    /* Cantos arredondados para um visual mais moderno */
+    border-radius: 20px;
+    
+    /* Espaçamento interno do container */
+    padding: 40px;
+    
+    /* Sombra usando variável de tema */
+    box-shadow: var(--shadow);
+    
+    /* Largura máxima do container ajustada para acomodar 4 perfis */
+    max-width: 1100px;
+    
+    /* Largura responsiva (ocupa 100% até o máximo definido) */
+    width: 100%;
+    
+    /* Posição relativa para posicionar o botão */
+    position: relative;
+    
+    /* Transição suave ao mudar de tema */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ========== ESTILO DO BOTÃO TOGGLE PARA DARK/LIGHT MODE ========== */
+.theme-toggle {
+    /* Posicionamento absoluto no canto superior direito */
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    
+    /* Dimensões do botão */
+    width: 45px;
+    height: 45px;
+    
+    /* Border para dar aspecto visual */
+    border: 2px solid var(--accent-1);
+    
+    /* Fundo transparente */
+    background-color: transparent;
+    
+    /* Cantos arredondados para um visual moderno */
+    border-radius: 50%;
+    
+    /* Cursor de mão */
+    cursor: pointer;
+    
+    /* Centralizar o conteúdo (emoji) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Transição suave */
+    transition: all 0.3s ease;
+    
+    /* Fonte grande para o emoji */
+    font-size: 1.5em;
+    
+    /* Remove estilos padrão do botão */
+    padding: 0;
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+.theme-toggle:hover {
+    /* Aumenta um pouco ao passar o mouse */
+    transform: scale(1.1);
+    
+    /* Muda cor de fundo com transparência */
+    background-color: var(--accent-1);
+    
+    /* Muda a cor do texto */
+    color: white;
+}
+
+/* Efeito quando clica no botão */
+.theme-toggle:active {
+    /* Transforma um pouco durante o clique */
+    transform: scale(0.95);
+}
+
+/* ========== ESTILO DO ÍCONE DO TEMA ========== */
+.theme-icon {
+    /* Exibe o ícone em linha */
+    display: inline-block;
+    
+    /* Transição suave para rotação */
+    transition: transform 0.3s ease;
+}
+
+/* Rotação do ícone quando muda de tema */
+.theme-toggle:hover .theme-icon {
+    /* Rotaciona o ícone um pouco */
+    transform: rotate(-20deg);
+}
+
+/* ========== ESTILO DO TÍTULO ========== */
+h1 {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    
+    /* Cor do texto usando variável de tema */
+    color: var(--text-color);
+    
+    /* Espaço abaixo do título */
+    margin-bottom: 40px;
+    
+    /* Define o tamanho grande da fonte (2.5 vezes o tamanho base) */
+    font-size: 2.5em;
+    
+    /* Adiciona uma sombra sutil ao texto para melhor leitura */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* Transição suave ao mudar de tema */
+    transition: color 0.3s ease;
+}
+
+/* ========== ESTILO DA LISTA DE PERFIS ========== */
+.perfis-lista {
+    /* Remove os marcadores de lista padrão */
+    list-style: none;
+    
+    /* Usa Flexbox para organizar os itens */
+    display: flex;
+    
+    /* Centraliza os itens horizontalmente */
+    justify-content: center;
+    
+    /* Espaço entre os itens (30px) */
+    gap: 30px;
+    
+    /* Permite que os itens quebrem para a próxima linha se necessário */
+    flex-wrap: wrap;
+}
+
+/* ========== ESTILO DE CADA ITEM DE PERFIL ========== */
+.perfil-item {
+    /* Alinha o conteúdo do item ao centro */
+    text-align: center;
+    
+    /* Muda o cursor para mão ao passar sobre o item */
+    cursor: pointer;
+    
+    /* Suaviza as mudanças de transformação e sombra em 0.3 segundos */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Cantos levemente arredondados */
+    border-radius: 15px;
+    
+    /* Espaçamento interno do item */
+    padding: 15px;
+}
+
+/* ========== EFEITO AO PASSAR O MOUSE SOBRE PERFIL ========== */
+.perfil-item:hover {
+    /* Move o item 10px para cima com animação suave */
+    transform: translateY(-10px);
+    
+    /* Adiciona uma sombra colorida ao passar o mouse */
+    box-shadow: var(--shadow-hover);
+}
+
+/* ========== ESTILO DA IMAGEM DO PERFIL ========== */
+.perfil-item img {
+    /* Largura fixa da imagem */
+    width: 150px;
+    
+    /* Altura fixa da imagem */
+    height: 150px;
+    
+    /* Cantos arredondados na imagem */
+    border-radius: 15px;
+    
+    /* Garante que a imagem preenchel o espaço sem distorcer */
+    object-fit: cover;
+    
+    /* Borda colorida ao redor da imagem usando variável de tema */
+    border: 3px solid var(--accent-1);
+    
+    /* Suaviza a mudança de cor da borda */
+    transition: border-color 0.3s ease;
+}
+
+/* ========== EFEITO DA IMAGEM AO PASSAR O MOUSE ========== */
+.perfil-item:hover img {
+    /* Muda a cor da borda ao passar o mouse */
+    border-color: var(--accent-2);
+}
+
+/* ========== ESTILO DO CAMPO DE ENTRADA (INPUT) DO NOME ========== */
+.nome-perfil {
+    /* Exibe o elemento como bloco (ocupa toda a largura disponível) */
+    display: block;
+    
+    /* Espaço acima do campo */
+    margin-top: 12px;
+    
+    /* Espaçamento interno do campo */
+    padding: 8px 12px;
+    
+    /* Tamanho da fonte (1.1 vezes o tamanho base) */
+    font-size: 1.1em;
+    
+    /* Cor do texto dentro do campo */
+    color: var(--text-secondary);
+    
+    /* Deixa o texto em negrito */
+    font-weight: 500;
+    
+    /* Borda usando variável de tema */
+    border: 2px solid var(--input-border);
+    
+    /* Cantos arredondados no campo */
+    border-radius: 8px;
+    
+    /* Alinha o texto ao centro */
+    text-align: center;
+    
+    /* Define a mesma fonte do site para consistência */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Suaviza a mudança de cor da borda */
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    
+    /* Fundo usando variável de tema */
+    background-color: var(--input-bg);
+    
+    /* Faz o input ocupar toda a largura do container */
+    width: 100%;
+}
+
+/* ========== EFEITO AO FOCAR NO CAMPO DE ENTRADA ========== */
+.nome-perfil:focus {
+    /* Remove a borda padrão do navegador */
+    outline: none;
+    
+    /* Muda a cor da borda para acento quando o campo recebe foco */
+    border-color: var(--accent-1);
+    
+    /* Muda o fundo quando focado (mais claro/escuro conforme tema) */
+    background-color: var(--container-bg);
+}
+
+/* ========== RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS ========== */
+/* Telas com até 480px de largura (smartphones pequenos) */
+@media (max-width: 480px) {
+    /* Reduz padding do corpo em dispositivos móveis para economizar espaço */
+    body {
+        padding: 10px;
+    }
+
+    /* Reduz padding do container principal para caber melhor na tela */
+    main {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    /* Diminui o tamanho do título para caber antes nas telas pequenas */
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    /* Reduz o espaço entre os itens de perfil */
+    .perfis-lista {
+        gap: 15px;
+    }
+
+    /* Reduz o tamanho do campo de entrada em dispositivos móveis */
+    .nome-perfil {
+        font-size: 0.9em;
+        padding: 6px 10px;
+        margin-top: 10px;
+    }
+
+    /* Reduz o tamanho das imagens de perfil para melhor adaptação mobile */
+    .perfil-item img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Remove o efeito de hover (não funciona bem em touch) para mobile */
+    .perfil-item:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* ========== RESPONSIVIDADE PARA TABLETS ========== */
+/* Telas com até 768px de largura (tablets e smartphones maiores) */
+@media (max-width: 768px) and (min-width: 481px) {
+    /* Ajusta padding do corpo para tablets */
+    body {
+        padding: 15px;
+    }
+
+    /* Ajusta padding do container para tablets */
+    main {
+        padding: 30px;
+        border-radius: 18px;
+    }
+
+    /* Tamanho médio do título para tablets */
+    h1 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+
+    /* Espaço médio entre itens em tablets */
+    .perfis-lista {
+        gap: 20px;
+    }
+
+    /* Tamanho médio do campo de entrada para tablets */
+    .nome-perfil {
+        font-size: 1em;
+        padding: 7px 11px;
+        margin-top: 11px;
+    }
+
+    /* Tamanho médio das imagens para tablets */
+    .perfil-item img {
+        width: 135px;
+        height: 135px;
+    }
+
+    /* Efeito de hover reduzido para tablets com touch */
+    .perfil-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+}
+
+/* ========== RESPONSIVIDADE PARA DESKTOPS PEQUENOS ========== */
+/* Telas com até 1024px de largura (desktops pequenos, iPads horizontais) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    /* Padding padrão para desktops pequenos */
+    body {
+        padding: 20px;
+    }
+
+    /* Padding ajustado para o container em desktops pequenos */
+    main {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    /* Tamanho do título para desktops pequenos */
+    h1 {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+
+    /* Espaço reduzido entre itens para acomodar melhor */
+    .perfis-lista {
+        gap: 12px;
+    }
+
+    /* Tamanho do campo de entrada para desktops pequenos */
+    .nome-perfil {
+        font-size: 0.9em;
+        padding: 6px 10px;
+        margin-top: 8px;
+    }
+
+    /* Tamanho reduzido das imagens */
+    .perfil-item img {
+        width: 110px;
+        height: 110px;
+    }
+
+    /* Padding reduzido dos perfis */
+    .perfil-item {
+        padding: 8px;
+    }
+}
+
+/* ========== RESPONSIVIDADE PARA DESKTOPS GRANDES ========== */
+/* Telas com mais de 1024px de largura (desktops completos) */
+@media (min-width: 1025px) {
+    /* Mantém padding generoso em desktops grandes */
+    body {
+        padding: 20px;
+    }
+
+    /* Container com padding ajustado para 4 perfis */
+    main {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    /* Título em tamanho grande em desktops */
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+
+    /* Espaço reduzido entre itens para acomodar 4 perfis */
+    .perfis-lista {
+        gap: 15px;
+    }
+
+    /* Campo de entrada em tamanho padrão */
+    .nome-perfil {
+        font-size: 0.95em;
+        padding: 6px 10px;
+        margin-top: 8px;
+    }
+
+    /* Imagens de tamanho médio */
+    .perfil-item img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Efeito hover completo em desktops */
+    .perfil-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Perfil item reduzido */
+    .perfil-item {
+        padding: 10px;
+    }
+}
+
+/* ========== ORIENTAÇÃO PAISAGEM EM DISPOSITIVOS MÓVEIS ========== */
+/* Ajustes específicos para quando o mobile está em modo paisagem */
+@media (max-height: 500px) and (orientation: landscape) {
+    /* Reduz espaçamento em paisagem para não ocupar muito espaço vertical */
+    body {
+        min-height: auto;
+        padding: 10px;
+    }
+
+    /* Container compacto em paisagem */
+    main {
+        padding: 15px;
+    }
+
+    /* Título reduzido em paisagem */
+    h1 {
+        margin-bottom: 15px;
+        font-size: 1.5em;
+    }
+
+    /* Imagens um pouco menores em paisagem */
+    .perfil-item img {
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Espaço reduzido entre itens */
+    .perfis-lista {
+        gap: 10px;
+    }
+
+    /* Campo de entrada reduzido em paisagem */
+    .nome-perfil {
+        font-size: 0.9em;
+        padding: 5px 10px;
+        margin-top: 8px;
+    }
+}
+
+/* ========== LAYOUT HORIZONTAL PARA TELAS MAIORES QUE 900PX ========== */
+/* Força os perfis de ficarem em uma linha horizontal para telas grandes */
+@media (min-width: 900px) {
+    /* Garante que os perfis fiquem sempre em linha horizontal */
+    .perfis-lista {
+        /* Flex-wrap: nowrap mantém os itens em uma única linha sem quebra */
+        flex-wrap: nowrap;
+        
+        /* Distribui os perfis de forma igual no espaço disponível */
+        justify-content: space-between;
+        
+        /* Reduz espaço entre itens para acomodar 4 perfis */
+        gap: 15px;
+    }
+
+    /* Garante que cada perfil tenha espaço determinado */
+    .perfil-item {
+        /* Permite que o item cresça e encolha de forma flexível */
+        flex: 1;
+        
+        /* Define uma largura mínima para não ficar muito pequeno */
+        min-width: 120px;
+        
+        /* Define uma largura máxima para acomodar 4 perfis */
+        max-width: 180px;
+        
+        /* Reduz padding para economizar espaço */
+        padding: 10px;
+    }
+
+    /* Reduz tamanho das imagens em telas grandes para 4 perfis caberem */
+    .perfil-item img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Reduz tamanho do campo de entrada */
+    .nome-perfil {
+        font-size: 0.95em;
+        padding: 6px 10px;
+        margin-top: 8px;
+    }
+}
